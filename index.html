@@ -3831,7 +3831,7 @@ Off-ramps (don't force a question): they've solved it and said thanks - congratu
         // Initialize on load
         window.onload = () => {
             const storedDarkPref = localStorage.getItem('whs_dark_mode');
-            applyDarkMode(storedDarkPref === null ? true : storedDarkPref === '1');
+            applyDarkMode(storedDarkPref === null ? false : storedDarkPref === '1');
             initStreak();
             updateXPDisplay();
             initTodos();
