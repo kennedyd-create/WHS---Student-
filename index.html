@@ -78,6 +78,9 @@
         .nav-btn.nav-color-gold     { background: #fffcf5; color: #8a6d3b; border-color: #c5a059; }
         .nav-btn.nav-color-rose     { background: #ffe4e6; color: #be123c; border-color: #fda4af; }
         .nav-btn.nav-color-emerald  { background: #d1fae5; color: #047857; border-color: #6ee7b7; }
+        .nav-btn.nav-color-orange   { background: #ffedd5; color: #c2410c; border-color: #fdba74; }
+        .nav-btn.nav-color-orange:hover { background: #fed7aa; }
+        body.dark-mode .nav-btn.nav-color-orange { background: rgba(249,115,22,0.15); color: #fdba74; border-color: rgba(253,186,116,0.4); }
 
         .nav-btn.nav-color-sky:hover    { background: #bae6fd; }
         .nav-btn.nav-color-amber:hover  { background: #fde68a; }
@@ -155,6 +158,11 @@
         #view-tradstudy .strategy-btn.active { background-color: #fffcf5; border-color: #c5a059; }
         body.dark-mode #view-tradstudy .strategy-btn { background-color: #1e293b; border-color: #334155; }
         body.dark-mode #view-tradstudy .strategy-btn.active { background-color: #3f3520; border-color: #c5a059; }
+
+        /* Sentence & Paragraph Builder (Writing tab, senior-only) */
+        .pb-type-btn.active { background-color: #0d9488 !important; color: #ffffff !important; border-color: #0f766e !important; }
+        .pb-type-btn.active span { color: #d1fae5 !important; }
+        body.dark-mode .pb-type-btn.active { background-color: #0f766e !important; color: #ffffff !important; }
 
         .copy-btn-success {
             background-color: #16a34a !important;
@@ -381,6 +389,7 @@
                 <button onclick="showView('learn')" id="nav-learn" class="nav-btn nav-color-sky nav-active flex-1 text-center flex justify-center min-w-max">Learn</button>
                 <button onclick="showView('revision')" id="nav-revision" class="nav-btn nav-color-amber flex-1 text-center flex justify-center min-w-max">Revision</button>
                 <button onclick="showView('writing')" id="nav-writing" class="nav-btn nav-color-teal flex-1 text-center flex justify-center min-w-max">Writing</button>
+                <a href="https://kennedyd-create.github.io/WHSY7-10LearningCheckIn/" target="_blank" title="Opens the WHS Learning Check-in (Years 7-10) in a new tab" id="nav-checkin" class="nav-btn nav-color-orange flex items-center justify-center gap-2 flex-1 min-w-max">✅ Y7-10 Learning Check-in ↗</a>
                 <button onclick="showView('litnum')" id="nav-litnum" class="nav-btn nav-color-purple flex-1 text-center flex justify-center min-w-max">Year 10 CAA</button>
                 <button onclick="showView('vault')" id="nav-vault" class="nav-btn nav-color-indigo flex items-center justify-center gap-2 flex-1 min-w-max">🗄️ NCEA Hub</button>
                 <a href="https://kennedyd-create.github.io/StudentNCEA/" target="_blank" title="Opens the NCEA Master Tutor in a new tab" id="nav-master-tutor" class="nav-btn nav-color-emerald flex items-center justify-center gap-2 flex-1 min-w-max">🎓 NCEA Master Tutor ↗</a>
@@ -754,6 +763,51 @@
                             <a href="https://claude.ai/new" target="_blank" title="Opens Claude in a new tab" class="bg-white border border-slate-300 px-2 py-2 rounded-lg text-[10px] font-bold text-slate-500 hover:bg-slate-50 shadow-sm transition">Claude ↗</a>
                         </div>
                         <p class="text-[11px] text-slate-400 text-center mt-3">Prefer a dedicated 1:1 AI tutor? <a href="https://myelevatetutor.com/chat" target="_blank" class="font-bold text-blue-600 hover:underline">Try Elevate Tutor ↗</a></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sentence & Paragraph Builder: senior-only (Y11-13) writing scaffold.
+                 Generic sentence-style and paragraph-structure names (not any commercial
+                 programme's branded names) — fill in each slot, the paragraph assembles
+                 itself live below. -->
+            <div class="senior-only max-w-6xl mx-auto">
+                <div class="glass-card p-6 md:p-8 border-t-4 border-t-teal-500">
+                    <div class="mb-6">
+                        <h3 class="text-xl md:text-2xl font-bold text-whs-darkblue mb-2">📝 Sentence &amp; Paragraph Builder</h3>
+                        <p class="text-sm text-slate-600">For Year 11–13. Pick a paragraph structure, fill in each part, and borrow a sentence style idea for extra polish — your paragraph builds itself below as you type.</p>
+                    </div>
+
+                    <h4 class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-2">1. Choose a paragraph structure</h4>
+                    <div id="pb-type-grid" class="flex flex-wrap gap-2 mb-2"><!-- injected via JS: renderParagraphTypeButtons() --></div>
+                    <p class="text-xs text-slate-500 italic mb-6" id="pb-type-purpose">Select a structure above to see what it's for.</p>
+
+                    <div id="pb-builder-body" class="hidden">
+                        <h4 class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-3">2. Fill in each part <span class="font-normal normal-case text-slate-400">— tap a sentence style chip for an idea</span></h4>
+                        <div id="pb-slots-container"><!-- injected via JS: renderParagraphBuilderSlots() --></div>
+
+                        <div class="flex flex-wrap gap-2 justify-end mt-2 mb-6">
+                            <button onclick="clearParagraphBuilder()" class="bg-white border border-slate-300 px-4 py-2 rounded-lg text-xs font-bold text-slate-500 hover:bg-slate-50 transition">Clear</button>
+                        </div>
+
+                        <h4 class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-2">3. Your paragraph</h4>
+                        <div id="pb-output" class="bg-slate-50 p-4 rounded-xl text-sm text-slate-800 border border-slate-200 whitespace-pre-wrap leading-relaxed mb-4 min-h-[80px]">Fill in the boxes above — your paragraph will build itself here as you type.</div>
+
+                        <div class="flex flex-wrap gap-2 justify-end mb-2">
+                            <button onclick="copyParagraphBuilderOutput(this)" class="btn-copy-prompt px-4 py-2 rounded-lg text-xs transition">COPY PARAGRAPH</button>
+                            <button onclick="getParagraphBuilderFeedbackPrompt()" class="bg-teal-600 text-white px-4 py-2 rounded-lg text-xs font-bold hover:bg-teal-700 transition">🤖 Get AI Feedback</button>
+                        </div>
+
+                        <div id="pb-feedback-section" class="hidden mt-4 bg-teal-50 p-4 md:p-6 rounded-xl border border-teal-200">
+                            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 mb-3 w-full">
+                                <h4 class="text-xs font-black uppercase tracking-widest text-slate-900">Feedback Prompt</h4>
+                                <div class="flex flex-wrap gap-2">
+                                    <button onclick="copyText('prompt-paragraph-builder', this, 'Writing')" class="btn-copy-prompt px-3 py-1.5 rounded text-[10px] transition">COPY PROMPT</button>
+                                    <a href="https://gemini.google.com/app" target="_blank" title="Opens Gemini in a new tab — paste your copied prompt there" class="bg-amber-500 text-white px-3 py-1.5 rounded text-[10px] font-bold transition shadow-sm hover:bg-amber-600">Open Gemini ↗</a>
+                                </div>
+                            </div>
+                            <div class="bg-white p-3 rounded-lg text-xs font-mono text-slate-800 border border-slate-200 whitespace-pre-wrap max-h-48 overflow-y-auto custom-scrollbar" id="prompt-paragraph-builder">...</div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -3428,6 +3482,179 @@ Off-ramps (don't force a question): they've solved it and said thanks - congratu
             return s.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
         }
 
+        // ===== Sentence & Paragraph Builder (Writing tab, Year 11-13) =====
+        // Generic structural names throughout — not any commercial programme's
+        // branded sentence/paragraph names — since the underlying techniques are
+        // standard writing craft, but specific trademarked names are not ours to reuse.
+        const SENTENCE_STYLES = [
+            { id: 'simple', name: 'Simple Statement', hint: 'One clear idea, topic first.', example: 'Photosynthesis converts light energy into chemical energy.' },
+            { id: 'short', name: 'Short Punch', hint: 'A few words, for impact or emphasis.', example: 'The data told a different story.' },
+            { id: 'strong-opener', name: 'Strong Opener', hint: 'Gets straight to the point — great for starting a paragraph.', example: 'Climate change is reshaping coastal communities.' },
+            { id: 'triple', name: 'Triple List', hint: 'A list of three related things.', example: 'Temperature, rainfall and soil quality all influence crop yield.' },
+            { id: 'adverb', name: 'Adverb Opener', hint: 'Starts with an adverb.', example: 'Eventually, the population began to recover.' },
+            { id: 'preposition', name: 'Preposition Opener', hint: 'Starts with a preposition (in, under, beneath, by...).', example: 'Beneath the surface, pressure began to build.' },
+            { id: 'ing', name: '-ING Opener', hint: 'Starts with an -ing verb.', example: 'Battling rising costs, the company changed its strategy.' },
+            { id: 'ed', name: '-ED Opener', hint: 'Starts with an -ed verb describing the subject.', example: 'Weakened by years of drought, the ecosystem struggled to recover.' },
+            { id: 'semicolon', name: 'Semicolon Link', hint: 'Joins two closely linked ideas with a semicolon.', example: 'The experiment produced consistent results; the hypothesis was supported.' },
+            { id: 'dash', name: 'Dash Insert', hint: 'Adds extra detail or a twist, set off by dashes.', example: 'The policy—controversial from the start—was repealed within a year.' },
+            { id: 'wclause', name: 'W-Clause Opener', hint: 'Starts with When, While, Whereas or Where.', example: 'While some historians disagree, most evidence points to economic causes.' },
+            { id: 'expanded', name: 'Expanded Subject', hint: 'Names the subject, then expands on it before the verb.', example: 'The author, writing from personal experience, captures the isolation vividly.' },
+        ];
+
+        const PARAGRAPH_TYPES = [
+            { id: 'intro', name: 'Universal Introduction', band: 'All Levels', purpose: 'Opens any essay — sets up the topic and your argument.', slots: [
+                { id: 'hook', label: 'Hook / Context', placeholder: 'Grab attention — a fact, a scenario, or the big picture.' },
+                { id: 'background', label: 'Background', placeholder: 'Give the reader what they need to understand the topic.' },
+                { id: 'thesis', label: 'Thesis / Argument', placeholder: 'State the position or argument this essay will make.' },
+            ]},
+            { id: 'point-evidence', name: 'Point & Evidence', band: 'Foundation', purpose: 'Deductive — state the point, then prove it with evidence.', slots: [
+                { id: 'point', label: 'Point', placeholder: 'State your point clearly, in one sentence.' },
+                { id: 'evidence', label: 'Evidence', placeholder: 'Give the fact, quote, data or example that proves it.' },
+                { id: 'explain', label: 'Explain', placeholder: 'Explain how the evidence proves your point.' },
+            ]},
+            { id: 'multi-angle', name: 'Multi-Angle Argument', band: 'Foundation–Mid', purpose: 'Drives home one argument by hitting it from several angles.', slots: [
+                { id: 'main', label: 'Main Idea', placeholder: 'State the overall argument.' },
+                { id: 'angle1', label: 'Angle 1', placeholder: 'First reason or piece of evidence.' },
+                { id: 'angle2', label: 'Angle 2', placeholder: 'Second reason or piece of evidence.' },
+                { id: 'angle3', label: 'Angle 3', placeholder: 'Third reason or piece of evidence.' },
+            ]},
+            { id: 'process', name: 'Process Explanation', band: 'All Levels', purpose: 'Explains a cause → process → result chain. Great for any report writing.', slots: [
+                { id: 'cause', label: 'What Happens', placeholder: 'Name the event, trigger, or starting condition.' },
+                { id: 'process', label: 'How / Why', placeholder: 'Explain the mechanism or process step by step.' },
+                { id: 'result', label: 'Result / Significance', placeholder: 'State the outcome and why it matters.' },
+            ]},
+            { id: 'compare', name: 'Compare & Contrast', band: 'Mid–Senior', purpose: 'Weighs two things side by side.', slots: [
+                { id: 'similarity', label: 'Similarity', placeholder: 'What do the two things have in common?' },
+                { id: 'diff1', label: 'Difference 1', placeholder: 'First key difference.' },
+                { id: 'diff2', label: 'Difference 2', placeholder: 'Second key difference.' },
+                { id: 'significance', label: 'Significance', placeholder: 'Why does this comparison matter?' },
+            ]},
+            { id: 'building-insight', name: 'Building Insight', band: 'Senior', purpose: 'Inductive — builds towards a strong final insight.', slots: [
+                { id: 'obs1', label: 'Observation 1', placeholder: 'First piece of evidence or detail.' },
+                { id: 'obs2', label: 'Observation 2', placeholder: 'Second piece — building on the first.' },
+                { id: 'obs3', label: 'Observation 3', placeholder: 'Third piece — building further.' },
+                { id: 'insight', label: 'Final Insight', placeholder: 'The bigger realisation all three observations build to.' },
+            ]},
+            { id: 'quote', name: 'Quote Integration', band: 'Senior', purpose: 'Uses a quotation skilfully — setting it up, embedding it, and analysing it.', slots: [
+                { id: 'setup', label: 'Set-Up', placeholder: 'Introduce the context the quote comes from.' },
+                { id: 'quote', label: 'Embedded Quote', placeholder: 'Weave the quote into your own sentence.' },
+                { id: 'analysis', label: 'Analysis', placeholder: 'Unpack what the quote reveals and why it matters.' },
+            ]},
+            { id: 'counterpoint', name: 'Counterpoint', band: 'Senior', purpose: 'Introduces a twist, exception or counter-argument that complicates the point.', slots: [
+                { id: 'argument', label: 'Main Argument', placeholder: 'State the argument so far.' },
+                { id: 'twist', label: 'The Twist', placeholder: 'Introduce the exception, limitation or opposing view.' },
+                { id: 'resolve', label: 'Why It Still Matters', placeholder: 'Explain how your argument holds up despite the twist.' },
+            ]},
+            { id: 'big-question', name: 'Big Question', band: 'Senior', purpose: 'Poses and explores a big ethical or philosophical question.', slots: [
+                { id: 'question', label: 'The Question', placeholder: 'Pose the big question directly.' },
+                { id: 'perspective1', label: 'Perspective 1', placeholder: 'One way of answering it.' },
+                { id: 'perspective2', label: 'Perspective 2', placeholder: 'A different, competing way of answering it.' },
+                { id: 'position', label: 'Your Position', placeholder: 'Where you land, and why.' },
+            ]},
+            { id: 'conclusion', name: 'Strong Conclusion', band: 'All Levels', purpose: 'Closes the essay — does more than just restate it.', slots: [
+                { id: 'restate', label: 'Restate Argument', placeholder: 'Remind the reader of your overall argument — in new words.' },
+                { id: 'significance', label: 'Wider Significance', placeholder: 'Why does this argument matter beyond the essay?' },
+                { id: 'final', label: 'Final Thought', placeholder: 'Leave the reader with something memorable.' },
+            ]},
+        ];
+
+        let currentParagraphBuilderType = null;
+
+        function renderParagraphTypeButtons() {
+            const container = document.getElementById('pb-type-grid');
+            if (!container) return;
+            container.innerHTML = PARAGRAPH_TYPES.map(t => `<button type="button" onclick="setParagraphBuilderType('${t.id}')" data-id="${t.id}" class="pb-type-btn text-xs font-bold px-3 py-2 rounded-full border-2 border-slate-200 bg-white text-slate-600 hover:border-teal-300 transition">${escapeHtml(t.name)} <span class="text-[9px] font-normal text-slate-400">(${escapeHtml(t.band)})</span></button>`).join('');
+        }
+
+        function setParagraphBuilderType(id) {
+            currentParagraphBuilderType = id;
+            document.querySelectorAll('#pb-type-grid .pb-type-btn').forEach(b => b.classList.toggle('active', b.dataset.id === id));
+            const type = PARAGRAPH_TYPES.find(t => t.id === id);
+            const purposeEl = document.getElementById('pb-type-purpose');
+            if (purposeEl && type) purposeEl.innerText = type.purpose;
+            const bodyEl = document.getElementById('pb-builder-body');
+            if (bodyEl) bodyEl.classList.remove('hidden');
+            const feedbackSection = document.getElementById('pb-feedback-section');
+            if (feedbackSection) feedbackSection.classList.add('hidden');
+            renderParagraphBuilderSlots();
+        }
+
+        function renderParagraphBuilderSlots() {
+            const type = PARAGRAPH_TYPES.find(t => t.id === currentParagraphBuilderType);
+            const container = document.getElementById('pb-slots-container');
+            if (!type || !container) return;
+            container.innerHTML = type.slots.map(slot => `
+                <div class="mb-4">
+                    <div class="flex items-center justify-between mb-1.5 flex-wrap gap-2">
+                        <label class="text-sm font-bold text-whs-darkblue" for="pb-slot-${slot.id}">${escapeHtml(slot.label)}</label>
+                        <div class="flex gap-1 flex-wrap">
+                            ${SENTENCE_STYLES.map(s => `<button type="button" onclick="showSentenceStyleHint('${slot.id}','${s.id}')" class="text-[10px] font-bold px-2 py-1 rounded-full bg-slate-100 hover:bg-teal-100 text-slate-600 border border-slate-200 transition" title="${escapeHtml(s.hint)}">${escapeHtml(s.name)}</button>`).join('')}
+                        </div>
+                    </div>
+                    <div id="pb-hint-${slot.id}" class="hidden text-xs bg-teal-50 border border-teal-200 text-teal-800 rounded-lg px-3 py-2 mb-2 italic"></div>
+                    <textarea id="pb-slot-${slot.id}" oninput="updateParagraphBuilderPreview()" placeholder="${escapeHtml(slot.placeholder)}" class="w-full p-3 rounded-lg border border-slate-300 focus:border-teal-500 outline-none text-sm resize-none custom-scrollbar" rows="2"></textarea>
+                </div>`).join('');
+            updateParagraphBuilderPreview();
+        }
+
+        function showSentenceStyleHint(slotId, styleId) {
+            const style = SENTENCE_STYLES.find(s => s.id === styleId);
+            const hintEl = document.getElementById(`pb-hint-${slotId}`);
+            if (!style || !hintEl) return;
+            hintEl.innerHTML = `<strong>${escapeHtml(style.name)}:</strong> ${escapeHtml(style.hint)} <span class="block mt-1 not-italic text-teal-700">e.g. "${escapeHtml(style.example)}"</span>`;
+            hintEl.classList.remove('hidden');
+        }
+
+        function updateParagraphBuilderPreview() {
+            const type = PARAGRAPH_TYPES.find(t => t.id === currentParagraphBuilderType);
+            const outputEl = document.getElementById('pb-output');
+            if (!type || !outputEl) return;
+            const parts = type.slots.map(slot => {
+                const el = document.getElementById(`pb-slot-${slot.id}`);
+                return el ? el.value.trim() : '';
+            }).filter(Boolean);
+            outputEl.innerText = parts.length ? parts.join(' ') : 'Fill in the boxes above — your paragraph will build itself here as you type.';
+        }
+
+        function clearParagraphBuilder() {
+            const type = PARAGRAPH_TYPES.find(t => t.id === currentParagraphBuilderType);
+            if (!type) return;
+            type.slots.forEach(slot => {
+                const el = document.getElementById(`pb-slot-${slot.id}`);
+                if (el) el.value = '';
+                const hintEl = document.getElementById(`pb-hint-${slot.id}`);
+                if (hintEl) hintEl.classList.add('hidden');
+            });
+            updateParagraphBuilderPreview();
+            const feedbackSection = document.getElementById('pb-feedback-section');
+            if (feedbackSection) feedbackSection.classList.add('hidden');
+        }
+
+        function copyParagraphBuilderOutput(btn) {
+            const outputEl = document.getElementById('pb-output');
+            if (!outputEl || !currentParagraphBuilderType || outputEl.innerText.trim().startsWith('Fill in the boxes')) {
+                alert('Write something in the boxes above first!');
+                return;
+            }
+            copyText('pb-output', btn);
+        }
+
+        function getParagraphBuilderFeedbackPrompt() {
+            const box = document.getElementById('prompt-paragraph-builder');
+            const section = document.getElementById('pb-feedback-section');
+            if (!box) return;
+            const type = PARAGRAPH_TYPES.find(t => t.id === currentParagraphBuilderType);
+            const outputEl = document.getElementById('pb-output');
+            const paragraphText = outputEl ? outputEl.innerText.trim() : '';
+            if (!type || !paragraphText || paragraphText.startsWith('Fill in the boxes')) {
+                box.innerText = 'Choose a paragraph structure and write something in the boxes first, then come back for feedback!';
+            } else {
+                const ctx = getContext();
+                box.innerText = `"I've written a paragraph using a '${type.name}' structure (${type.purpose}) for ${ctx.displaySubject}. Please check whether each part is doing its job, tell me what's working, and show me the exact sentence I could add or change to lift this towards Merit or Excellence.\n\nMy paragraph:\n${paragraphText}${curriculumClause(ctx)}"`;
+            }
+            if (section) section.classList.remove('hidden');
+        }
+
         function saveFlashcards() { localStorage.setItem('whs_flashcards', JSON.stringify(flashcards)); }
 
         function addFlashcard() {
@@ -3625,6 +3852,7 @@ Off-ramps (don't force a question): they've solved it and said thanks - congratu
             initStemTutor();
             initJustTeachHub();
             renderLeitnerBoxes();
+            renderParagraphTypeButtons();
         };
     </script>
 </body>
